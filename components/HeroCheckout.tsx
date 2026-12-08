@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, useSyncExternalStore, FormEvent } from "react";
+
+const emptySubscribe = () => () => {};
 import { useRouter } from "next/navigation";
 import { PLANS, type PlanId } from "@/lib/plans";
 
@@ -34,6 +36,11 @@ export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) 
   const [experience, setExperience] = useState(EXPERIENCE_OPTIONS[0]);
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   const activePlan = PLANS[selectedPlan];
 
@@ -257,7 +264,19 @@ export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) 
             {activePlan.description}
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-4 space-y-3.5" noValidate>
+          {!mounted ? (
+            <div className="mt-4 space-y-3.5" aria-hidden="true">
+              <div className="h-[62px] rounded-lg bg-slate-100" />
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="h-[62px] rounded-lg bg-slate-100" />
+                <div className="h-[62px] rounded-lg bg-slate-100" />
+              </div>
+              <div className="h-[62px] rounded-lg bg-slate-100" />
+              <div className="h-[62px] rounded-lg bg-slate-100" />
+              <div className="h-[44px] rounded-xl bg-emerald-600/80" />
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="mt-4 space-y-3.5" noValidate>
             <div>
               <label
                 htmlFor="full-name"
@@ -405,6 +424,7 @@ export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) 
               Secure UPI / card payment via Razorpay
             </p>
           </form>
+          )}
         </div>
       </div>
 

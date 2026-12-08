@@ -36,9 +36,14 @@ export function Footer() {
             height={40}
             className="h-9 w-auto rounded-md object-cover"
           />
-          <span className="text-sm font-extrabold tracking-wide text-white">
-            KENVORA CAPITAL
-          </span>
+          <div className="flex flex-col leading-tight">
+            <span className="text-sm font-extrabold tracking-wide text-white">
+              KENVORA CAPITAL
+            </span>
+            <span className="text-[11px] font-bold tracking-wide text-emerald-400">
+              Phd Option Trader
+            </span>
+          </div>
         </div>
 
         <div className="space-y-2 text-slate-400">

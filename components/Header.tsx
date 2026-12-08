@@ -18,7 +18,14 @@ export function Header() {
             priority
             className="h-9 w-auto rounded-md object-cover shadow-xs sm:h-10"
           />
-          <span className="hidden tracking-wide sm:inline">KENVORA CAPITAL</span>
+          <div className="flex flex-col leading-tight">
+            <span className="hidden text-base font-extrabold tracking-wide text-slate-950 sm:inline">
+              KENVORA CAPITAL
+            </span>
+            <span className="text-xs font-bold tracking-wide text-emerald-700 sm:text-[11px]">
+              Phd Option Trader
+            </span>
+          </div>
         </Link>
 
         <nav className="flex items-center gap-3 sm:gap-5">
