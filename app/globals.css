@@ -10,3 +10,212 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 10px 28px -6px rgba(5, 150, 105, 0.55),
+      0 0 0 0 rgba(16, 185, 129, 0.45);
+  }
+  50% {
+    box-shadow: 0 14px 34px -4px rgba(5, 150, 105, 0.7),
+      0 0 0 8px rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes shimmerSweep {
+  0%,
+  55% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(230%) skewX(-18deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes scrollCue {
+  0% {
+    opacity: 0;
+    transform: translateY(0px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  animation: pulseGlow 2.8s ease-in-out infinite;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-glow:hover {
+  transform: translateY(-2px);
+}
+
+.btn-glow:active {
+  transform: scale(0.98);
+}
+
+.btn-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  animation: shimmerSweep 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseGlowAmber {
+  0%,
+  100% {
+    box-shadow: 0 10px 26px -6px rgba(251, 191, 36, 0.45),
+      0 0 0 0 rgba(251, 191, 36, 0.4);
+  }
+  50% {
+    box-shadow: 0 14px 32px -4px rgba(251, 191, 36, 0.65),
+      0 0 0 8px rgba(251, 191, 36, 0);
+  }
+}
+
+.btn-glow-amber {
+  position: relative;
+  overflow: hidden;
+  animation: pulseGlowAmber 2.8s ease-in-out infinite;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+}
+
+.btn-glow-amber:hover {
+  transform: translateY(-2px);
+}
+
+.btn-glow-amber:active {
+  transform: scale(0.98);
+}
+
+.btn-glow-amber::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  animation: shimmerSweep 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: heroEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-enter-delay {
+  animation: heroEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.scroll-cue-dot {
+  animation: scrollCue 2s ease-in-out infinite;
+}
+
+.pulse-ring {
+  animation: pulseRing 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+/* Scroll-reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--d, 0) * 80ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SVG stroke draw-on-scroll */
+.svg-draw {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-visible .svg-draw,
+.svg-draw.is-visible {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .svg-draw {
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .btn-glow,
+  .btn-glow::after,
+  .btn-glow-amber,
+  .btn-glow-amber::after,
+  .hero-enter,
+  .hero-enter-delay,
+  .float-slow,
+  .scroll-cue-dot,
+  .pulse-ring {
+    animation: none;
+  }
+}

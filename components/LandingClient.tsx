@@ -4,6 +4,8 @@ import { useState } from "react";
 import { HeroCheckout, type PlanId } from "./HeroCheckout";
 import { ServiceSections } from "./ServiceSections";
 import { PricingAndFaq } from "./PricingAndFaq";
+import { ScrollEffects } from "./ScrollEffects";
+import { WhatsAppFloat } from "./WhatsAppFloat";
 
 export function LandingClient() {
   const [selectedPlan, setSelectedPlan] = useState<PlanId>("trial");
@@ -18,12 +20,14 @@ export function LandingClient() {
 
   return (
     <main className="flex-1">
+      <ScrollEffects />
       <HeroCheckout
         selectedPlan={selectedPlan}
         onSelectPlan={setSelectedPlan}
       />
       <ServiceSections />
       <PricingAndFaq onChoosePlan={handleChoosePlan} />
+      <WhatsAppFloat />
     </main>
   );
 }

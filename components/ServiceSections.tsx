@@ -1,10 +1,14 @@
+import type { CSSProperties } from "react";
+
+const delay = (d: number): CSSProperties => ({ "--d": d } as CSSProperties);
+
 export function ServiceSections() {
   return (
     <>
       {/* Is this service for you? */}
       <section className="border-b border-slate-200 bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="max-w-2xl">
+          <div className="reveal max-w-2xl">
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
               Is this service for you?
             </h2>
@@ -12,7 +16,10 @@ export function ServiceSections() {
 
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {/* Yes */}
-            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-6 sm:p-7">
+            <div
+              style={delay(1)}
+              className="reveal rounded-2xl border border-emerald-200 bg-emerald-50/40 p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7"
+            >
               <h3 className="text-base font-bold text-emerald-950">
                 Yes, if you…
               </h3>
@@ -34,7 +41,10 @@ export function ServiceSections() {
             </div>
 
             {/* Not for you */}
-            <div className="rounded-2xl border border-rose-200 bg-rose-50/40 p-6 sm:p-7">
+            <div
+              style={delay(2)}
+              className="reveal rounded-2xl border border-rose-200 bg-rose-50/40 p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7"
+            >
               <h3 className="text-base font-bold text-rose-950">
                 Not for you, if you…
               </h3>
@@ -61,7 +71,7 @@ export function ServiceSections() {
       {/* Why ₹80,000 – ₹1 lakh? + How 1 Hedged Lot Works */}
       <section className="border-b border-slate-200 bg-slate-50 py-14 sm:py-16">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7">
+          <div className="reveal lg:col-span-7">
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
               Why ₹80,000 – ₹1 lakh?
             </h2>
@@ -94,11 +104,64 @@ export function ServiceSections() {
           </div>
 
           {/* Visual 1 Hedged Lot Diagram */}
-          <div className="lg:col-span-5">
+          <div style={delay(2)} className="reveal lg:col-span-5">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                HOW 1 HEDGED LOT WORKS
-              </p>
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  HOW 1 HEDGED LOT WORKS
+                </p>
+                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                  DEFINED RISK
+                </span>
+              </div>
+
+              {/* Animated SVG Defined-Risk Payoff Preview */}
+              <div className="mt-4 rounded-xl border border-slate-100 bg-slate-950 p-3">
+                <svg
+                  viewBox="0 0 320 96"
+                  className="h-20 w-full"
+                  role="img"
+                  aria-label="Defined risk hedged option payoff curve"
+                >
+                  <defs>
+                    <linearGradient id="payoffFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#10B981" stopOpacity="0.32" />
+                      <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  {/* Zero P&L line */}
+                  <line
+                    x1="10"
+                    y1="52"
+                    x2="310"
+                    y2="52"
+                    stroke="#475569"
+                    strokeWidth="1"
+                    strokeDasharray="4 4"
+                  />
+                  {/* Profit area above zero */}
+                  <path
+                    d="M 118 52 L 136 22 L 298 22 L 298 52 Z"
+                    fill="url(#payoffFill)"
+                  />
+                  {/* Capped-risk credit spread payoff line */}
+                  <path
+                    d="M 16 78 L 96 78 L 136 22 L 298 22"
+                    fill="none"
+                    stroke="#10B981"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="svg-draw"
+                  />
+                  <text x="18" y="90" fill="#FDA4AF" fontSize="9" fontFamily="monospace">
+                    Max loss capped by hedge
+                  </text>
+                  <text x="176" y="15" fill="#6EE7B7" fontSize="9" fontFamily="monospace">
+                    Premium collected
+                  </text>
+                </svg>
+              </div>
 
               <div className="mt-5 space-y-3">
                 <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5">
@@ -153,7 +216,7 @@ export function ServiceSections() {
       {/* Every expiry, covered */}
       <section className="border-b border-slate-200 bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="max-w-2xl">
+          <div className="reveal max-w-2xl">
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
               Every expiry, covered
             </h2>
@@ -185,10 +248,11 @@ export function ServiceSections() {
                 title: "Intraday setups",
                 desc: "On other days, only when a clean setup appears. No forced calls.",
               },
-            ].map((item) => (
+            ].map((item, idx) => (
               <div
                 key={item.title}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-5 transition hover:border-slate-300 hover:bg-white"
+                style={delay(idx)}
+                className="reveal flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-5 transition duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:bg-white hover:shadow-md"
               >
                 <div>
                   <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700">
@@ -210,7 +274,7 @@ export function ServiceSections() {
       {/* How an expiry day runs with us */}
       <section className="border-b border-slate-200 bg-slate-50 py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
+          <h2 className="reveal text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
             How an expiry day runs with us
           </h2>
 
@@ -243,7 +307,8 @@ export function ServiceSections() {
             ].map((step, idx) => (
               <div
                 key={step.title}
-                className="relative rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+                style={delay(idx)}
+                className="reveal relative rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-md"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-bold text-slate-500">
@@ -271,7 +336,7 @@ export function ServiceSections() {
       <section className="border-b border-slate-200 bg-white py-14 sm:py-16">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start">
           {/* Signal Format Example */}
-          <div className="lg:col-span-6">
+          <div className="reveal lg:col-span-6">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">
                 Hedged expiry signal
@@ -281,9 +346,13 @@ export function ServiceSections() {
               </span>
             </div>
 
-            <div className="mt-4 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-slate-100 shadow-lg">
+            <div className="mt-4 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-slate-100 shadow-lg transition duration-300 hover:shadow-xl">
               <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900/90 px-5 py-3">
-                <span className="font-mono text-xs font-semibold text-emerald-400">
+                <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-emerald-400">
+                  <span className="relative flex h-2 w-2">
+                    <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                  </span>
                   NIFTY · Expiry today · Per lot (2 lots recommended)
                 </span>
               </div>
@@ -291,12 +360,12 @@ export function ServiceSections() {
               <div className="space-y-4 p-5">
                 <div className="space-y-2 font-mono text-sm">
                   <div className="flex items-center justify-between rounded-lg bg-rose-500/10 px-3.5 py-2.5 text-rose-200">
-                    <span className="font-bold">SELL [STRIKE] CE</span>
-                    <span>@ [₹ ]</span>
+                    <span className="font-bold">SELL 24,500 CE</span>
+                    <span>@ ₹68</span>
                   </div>
                   <div className="flex items-center justify-between rounded-lg bg-emerald-500/10 px-3.5 py-2.5 text-emerald-200">
-                    <span className="font-bold">BUY [STRIKE] CE hedge</span>
-                    <span>@ [₹ ]</span>
+                    <span className="font-bold">BUY 24,700 CE hedge</span>
+                    <span>@ ₹14</span>
                   </div>
                 </div>
 
@@ -304,33 +373,33 @@ export function ServiceSections() {
                   <div className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-2.5">
                     <p className="text-[11px] text-slate-400">Net credit</p>
                     <p className="mt-0.5 font-mono text-sm font-bold text-white">
-                      [₹ ]
+                      ₹54
                     </p>
                   </div>
                   <div className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-2.5">
                     <p className="text-[11px] text-slate-400">Stop-loss</p>
                     <p className="mt-0.5 font-mono text-sm font-bold text-amber-300">
-                      [₹ ]
+                      ₹82
                     </p>
                   </div>
                   <div className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-2.5">
                     <p className="text-[11px] text-slate-400">Max loss/lot</p>
                     <p className="mt-0.5 font-mono text-sm font-bold text-rose-300">
-                      [₹ ]
+                      ₹3,650
                     </p>
                   </div>
                 </div>
 
                 <p className="border-t border-slate-800 pt-3 font-mono text-xs leading-relaxed text-slate-400">
-                  Margin approx. [₹ ] · Rationale: [one-line reason] · Exit by:
-                  [time]
+                  Margin approx. ₹85,000 · Rationale: Resistance near 24,500 OI
+                  wall · Exit by: 3:15 PM
                 </p>
               </div>
             </div>
           </div>
 
           {/* What your ₹99 week includes */}
-          <div className="lg:col-span-6">
+          <div style={delay(2)} className="reveal lg:col-span-6">
             <h2 className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">
               What your ₹99 week includes
             </h2>
@@ -365,146 +434,6 @@ export function ServiceSections() {
                 Premium Master
               </a>
               .
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Credibility Strip */}
-      <section className="border-b border-slate-200 bg-slate-950 py-10 text-white">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 text-center sm:px-6 lg:grid-cols-4">
-          {[
-            { value: "10+ yrs", label: "Teaching options & forex" },
-            { value: "[XX,000+]", label: "Students trained" },
-            { value: "100% hedged", label: "No naked selling calls" },
-            { value: "SEBI RA", label: "Reg. No. [INH000XXXXXX]" },
-          ].map((stat) => (
-            <div key={stat.label}>
-              <p className="font-mono text-2xl font-extrabold text-emerald-400 sm:text-3xl">
-                {stat.value}
-              </p>
-              <p className="mt-1 text-xs font-medium text-slate-300 sm:text-sm">
-                {stat.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Our verified track record (PaRRVA) */}
-      <section className="border-b border-slate-200 bg-slate-50 py-14 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
-                PaRRVA verified
-              </span>
-              <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-                Our verified track record
-              </h2>
-              <p className="mt-1 text-base text-slate-600">
-                Every call counted, wins and losses, verified independently by
-                SEBI&apos;s PaRRVA.
-              </p>
-            </div>
-
-            <a
-              href="#parrva-report"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 shadow-xs transition hover:bg-slate-100"
-            >
-              View full PaRRVA report →
-            </a>
-          </div>
-
-          <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-              <p className="text-sm font-bold text-slate-900">
-                Growth of model capital, all signals since [START MONTH]
-              </p>
-              <p className="font-mono text-xs text-slate-500">
-                Period: [MONTH YEAR] – [MONTH YEAR]
-              </p>
-            </div>
-
-            {/* Chart Placeholder */}
-            <div className="mt-6 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-6">
-              <p className="text-center text-xs font-medium text-slate-500">
-                [Insert PaRRVA-verified growth chart here: monthly equity curve
-                of all calls, from the PaRRVA report]
-              </p>
-
-              <div className="mt-4 h-36 w-full">
-                <svg
-                  viewBox="0 0 600 120"
-                  className="h-full w-full text-emerald-600"
-                  role="img"
-                  aria-label="Placeholder PaRRVA monthly equity curve"
-                >
-                  <line
-                    x1="0"
-                    y1="95"
-                    x2="600"
-                    y2="95"
-                    stroke="#CBD5E1"
-                    strokeDasharray="4 4"
-                  />
-                  <line
-                    x1="0"
-                    y1="55"
-                    x2="600"
-                    y2="55"
-                    stroke="#E2E8F0"
-                    strokeDasharray="4 4"
-                  />
-                  <path
-                    d="M 10 95 L 120 84 L 240 72 L 360 66 L 480 42 L 590 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeDasharray="6 4"
-                  />
-                </svg>
-              </div>
-
-              <div className="mt-2 flex justify-between font-mono text-[11px] text-slate-500">
-                <span>[Month 1]</span>
-                <span>[Month 3]</span>
-                <span>[Month 6]</span>
-                <span>[Month 9]</span>
-                <span>[Month 12]</span>
-              </div>
-            </div>
-
-            {/* 4 KPI Summary Cards */}
-            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {[
-                { label: "Total return", value: "[X]%" },
-                { label: "Max drawdown", value: "[X]%" },
-                { label: "Win rate", value: "[X]%" },
-                { label: "Total calls", value: "[N]" },
-              ].map((kpi) => (
-                <div
-                  key={kpi.label}
-                  className="rounded-xl border border-slate-200 bg-slate-50 p-4"
-                >
-                  <p className="text-xs font-medium text-slate-500">
-                    {kpi.label}
-                  </p>
-                  <p className="mt-1 font-mono text-xl font-bold text-slate-950">
-                    {kpi.value}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <p
-              id="parrva-report"
-              className="mt-5 text-xs leading-relaxed text-slate-500"
-            >
-              Risk-return metrics verified by PaRRVA ([VERIFICATION ID]) and
-              shown for all recommendations, not selected ones. Past performance
-              is not indicative of future results. Returns are not guaranteed
-              and losses are possible.
             </p>
           </div>
         </div>

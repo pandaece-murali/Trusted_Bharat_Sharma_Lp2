@@ -64,13 +64,79 @@ export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) 
     <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.14),transparent_48%),radial-gradient(circle_at_bottom_left,rgba(56,189,248,0.08),transparent_45%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.16),transparent_48%),radial-gradient(circle_at_bottom_left,rgba(56,189,248,0.09),transparent_45%)]"
       />
+
+      {/* Animated SVG Candlestick & Hedged Channel Backdrop */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1200 520"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.16]"
+      >
+        <defs>
+          <linearGradient id="heroCurveGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#10B981" stopOpacity="0.1" />
+            <stop offset="50%" stopColor="#34D399" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#FBBF24" stopOpacity="0.4" />
+          </linearGradient>
+        </defs>
+        {/* Subtle horizontal grid */}
+        <g stroke="#334155" strokeWidth="1" strokeDasharray="4 6" opacity="0.5">
+          <line x1="0" y1="130" x2="1200" y2="130" />
+          <line x1="0" y1="260" x2="1200" y2="260" />
+          <line x1="0" y1="390" x2="1200" y2="390" />
+        </g>
+        {/* Rising candlestick silhouettes */}
+        <g className="float-slow" opacity="0.75">
+          {[
+            { x: 60, y: 370, h: 46, c: "#10B981" },
+            { x: 130, y: 350, h: 38, c: "#334155" },
+            { x: 200, y: 325, h: 52, c: "#10B981" },
+            { x: 270, y: 340, h: 34, c: "#334155" },
+            { x: 340, y: 295, h: 58, c: "#10B981" },
+            { x: 410, y: 275, h: 48, c: "#10B981" },
+            { x: 480, y: 288, h: 36, c: "#334155" },
+            { x: 550, y: 245, h: 54, c: "#10B981" },
+            { x: 620, y: 225, h: 50, c: "#10B981" },
+          ].map((bar) => (
+            <g key={bar.x}>
+              <line
+                x1={bar.x + 9}
+                y1={bar.y - 16}
+                x2={bar.x + 9}
+                y2={bar.y + bar.h + 16}
+                stroke={bar.c}
+                strokeWidth="2"
+              />
+              <rect
+                x={bar.x}
+                y={bar.y}
+                width="18"
+                height={bar.h}
+                rx="4"
+                fill={bar.c}
+              />
+            </g>
+          ))}
+        </g>
+        {/* Trend curve */}
+        <path
+          d="M 40 410 C 200 375, 340 310, 520 265 C 720 215, 920 185, 1160 110"
+          fill="none"
+          stroke="url(#heroCurveGrad)"
+          strokeWidth="2.5"
+        />
+      </svg>
 
       <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-16">
         {/* Left Hero Column */}
-        <div className="lg:col-span-7 lg:pt-2">
+        <div className="hero-enter lg:col-span-7 lg:pt-2">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-emerald-300">
+            <span className="relative flex h-2 w-2">
+              <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
             For option sellers &amp; hedgers · Nifty · Sensex · Fin Nifty
           </div>
 
@@ -137,9 +203,12 @@ export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) 
           <div className="mt-7">
             <a
               href="#plans"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 transition-colors hover:text-emerald-300"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 transition-colors hover:text-emerald-300"
             >
-              Want the full package? Skip the trial and join Premium Master →
+              <span>Want the full package? Skip the trial and join Premium Master</span>
+              <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+                →
+              </span>
             </a>
           </div>
         </div>
@@ -147,7 +216,7 @@ export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) 
         {/* Right Interactive Checkout Card */}
         <div
           id="join"
-          className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-2xl sm:p-6 lg:col-span-5"
+          className="hero-enter-delay scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-2xl sm:p-6 lg:col-span-5"
         >
           <h2 className="text-lg font-bold tracking-tight text-slate-950">
             Choose your plan
@@ -327,15 +396,25 @@ export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) 
 
             <button
               type="submit"
-              className="w-full cursor-pointer rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+              className="btn-glow w-full cursor-pointer rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
             >
               {activePlan.ctaLabel}
             </button>
 
             <p className="text-center text-[11px] font-medium text-slate-500">
-              Secure UPI / card payment via [PAYMENT GATEWAY]
+              Secure UPI / card payment via Razorpay
             </p>
           </form>
+        </div>
+      </div>
+
+      {/* Scroll-down mouse cue */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative hidden pb-5 lg:flex lg:justify-center"
+      >
+        <div className="flex h-9 w-5 justify-center rounded-full border border-slate-600/80 pt-1.5">
+          <span className="scroll-cue-dot h-2 w-1 rounded-full bg-emerald-400" />
         </div>
       </div>
     </section>

@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import type { PlanId } from "./HeroCheckout";
+
+const delay = (d: number): CSSProperties => ({ "--d": d } as CSSProperties);
 
 interface PricingAndFaqProps {
   onChoosePlan: (plan: PlanId) => void;
@@ -81,7 +83,7 @@ export function PricingAndFaq({ onChoosePlan }: PricingAndFaqProps) {
         className="scroll-mt-24 border-b border-slate-200 bg-white py-14 sm:py-16"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mx-auto max-w-2xl text-center">
+          <div className="reveal mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
               Try it for a week, or go straight to Premium.
             </h2>
@@ -93,7 +95,10 @@ export function PricingAndFaq({ onChoosePlan }: PricingAndFaqProps) {
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {/* Trial Week */}
-            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+            <div
+              style={delay(0)}
+              className="reveal flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+            >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-lg font-bold text-slate-950">
@@ -142,14 +147,17 @@ export function PricingAndFaq({ onChoosePlan }: PricingAndFaqProps) {
               <button
                 type="button"
                 onClick={() => onChoosePlan("trial")}
-                className="mt-6 w-full cursor-pointer rounded-xl border border-slate-900 bg-white px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-slate-900 hover:text-white"
+                className="mt-6 w-full cursor-pointer rounded-xl border border-slate-900 bg-white px-4 py-3 text-sm font-bold text-slate-950 transition duration-200 hover:-translate-y-0.5 hover:bg-slate-900 hover:text-white hover:shadow-md active:scale-[0.98]"
               >
                 Pay ₹99 &amp; Try
               </button>
             </div>
 
             {/* Premium Master */}
-            <div className="flex flex-col justify-between rounded-2xl border-2 border-emerald-600 bg-white p-6 shadow-lg">
+            <div
+              style={delay(1)}
+              className="reveal flex flex-col justify-between rounded-2xl border-2 border-emerald-600 bg-white p-6 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-lg font-bold text-slate-950">
@@ -187,14 +195,17 @@ export function PricingAndFaq({ onChoosePlan }: PricingAndFaqProps) {
               <button
                 type="button"
                 onClick={() => onChoosePlan("premium")}
-                className="mt-6 w-full cursor-pointer rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700"
+                className="btn-glow mt-6 w-full cursor-pointer rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700"
               >
                 Join Premium Master
               </button>
             </div>
 
             {/* Premium Master Quarterly */}
-            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-950 p-6 text-white shadow-lg">
+            <div
+              style={delay(2)}
+              className="reveal flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-950 p-6 text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-lg font-bold text-white">
@@ -242,7 +253,7 @@ export function PricingAndFaq({ onChoosePlan }: PricingAndFaqProps) {
               <button
                 type="button"
                 onClick={() => onChoosePlan("quarterly")}
-                className="mt-6 w-full cursor-pointer rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-amber-300"
+                className="btn-glow-amber mt-6 w-full cursor-pointer rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-amber-300"
               >
                 Join Quarterly &amp; Save
               </button>
@@ -250,7 +261,10 @@ export function PricingAndFaq({ onChoosePlan }: PricingAndFaqProps) {
           </div>
 
           {/* Trial vs Premium Master Comparison Table */}
-          <div className="mt-12 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div
+            style={delay(1)}
+            className="reveal mt-12 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs"
+          >
             <div className="border-b border-slate-200 bg-slate-50 px-6 py-4">
               <h3 className="text-base font-bold text-slate-950">
                 Trial vs Premium Master
@@ -297,11 +311,14 @@ export function PricingAndFaq({ onChoosePlan }: PricingAndFaqProps) {
       {/* Questions (FAQ Accordion) */}
       <section className="border-b border-slate-200 bg-slate-50 py-14 sm:py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
+          <h2 className="reveal text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
             Questions
           </h2>
 
-          <div className="mt-6 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div
+            style={delay(1)}
+            className="reveal mt-6 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs"
+          >
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
@@ -330,8 +347,12 @@ export function PricingAndFaq({ onChoosePlan }: PricingAndFaqProps) {
       </section>
 
       {/* Bottom CTA Banner */}
-      <section className="bg-slate-950 py-14 text-white sm:py-16">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+      <section className="relative overflow-hidden bg-slate-950 py-14 text-white sm:py-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.14),transparent_60%)]"
+        />
+        <div className="reveal relative mx-auto max-w-4xl px-4 text-center sm:px-6">
           <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
             Sell options the hedged way.
           </h2>
@@ -344,13 +365,13 @@ export function PricingAndFaq({ onChoosePlan }: PricingAndFaqProps) {
             <button
               type="button"
               onClick={() => onChoosePlan("trial")}
-              className="cursor-pointer rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-500"
+              className="btn-glow cursor-pointer rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-500"
             >
               Pay ₹99 &amp; Start Trial
             </button>
             <a
               href="#plans"
-              className="rounded-xl border border-slate-700 bg-slate-900 px-6 py-3 text-sm font-bold text-white transition hover:border-slate-500 hover:bg-slate-800"
+              className="rounded-xl border border-slate-700 bg-slate-900 px-6 py-3 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-slate-800 active:scale-[0.98]"
             >
               Join Premium Master
             </a>
