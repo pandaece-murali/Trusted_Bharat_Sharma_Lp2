@@ -8,6 +8,10 @@ export function ScrollEffects() {
   useEffect(() => {
     const updateProgress = () => {
       const scrollTop = window.scrollY;
+      document.documentElement.style.setProperty(
+        "--scroll-y",
+        `${scrollTop.toFixed(1)}px`
+      );
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
       if (docHeight > 0) {
@@ -19,7 +23,11 @@ export function ScrollEffects() {
     window.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", updateProgress, { passive: true });
 
-    const elements = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
+    const elements = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        ".reveal, .reveal-left, .reveal-right, .reveal-scale"
+      )
+    );
 
     const observer = new IntersectionObserver(
       (entries) => {

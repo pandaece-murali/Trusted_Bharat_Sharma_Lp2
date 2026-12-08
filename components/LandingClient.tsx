@@ -6,6 +6,7 @@ import { ServiceSections } from "./ServiceSections";
 import { PricingAndFaq } from "./PricingAndFaq";
 import { ScrollEffects } from "./ScrollEffects";
 import { WhatsAppFloat } from "./WhatsAppFloat";
+import { TickerMarquee, VisualScrollingGallery } from "./VisualShowcase";
 
 export function LandingClient() {
   const [selectedPlan, setSelectedPlan] = useState<PlanId>("trial");
@@ -25,7 +26,9 @@ export function LandingClient() {
         selectedPlan={selectedPlan}
         onSelectPlan={setSelectedPlan}
       />
+      <TickerMarquee />
       <ServiceSections />
+      <VisualScrollingGallery />
       <PricingAndFaq onChoosePlan={handleChoosePlan} />
       <WhatsAppFloat />
     </main>

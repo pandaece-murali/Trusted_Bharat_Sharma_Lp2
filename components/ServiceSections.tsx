@@ -18,7 +18,7 @@ export function ServiceSections() {
             {/* Yes */}
             <div
               style={delay(1)}
-              className="reveal rounded-2xl border border-emerald-200 bg-emerald-50/40 p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7"
+              className="reveal-left rounded-2xl border border-emerald-200 bg-emerald-50/40 p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7"
             >
               <h3 className="text-base font-bold text-emerald-950">
                 Yes, if you…
@@ -43,7 +43,7 @@ export function ServiceSections() {
             {/* Not for you */}
             <div
               style={delay(2)}
-              className="reveal rounded-2xl border border-rose-200 bg-rose-50/40 p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7"
+              className="reveal-right rounded-2xl border border-rose-200 bg-rose-50/40 p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7"
             >
               <h3 className="text-base font-bold text-rose-950">
                 Not for you, if you…
@@ -232,27 +232,31 @@ export function ServiceSections() {
                 tag: "WEEKLY · NSE",
                 title: "Nifty 50",
                 desc: "Hedged selling every weekly expiry, plus monthly expiry setups.",
+                path: "M 4 30 L 24 24 L 44 26 L 64 16 L 84 18 L 106 8",
               },
               {
                 tag: "WEEKLY · BSE",
                 title: "Sensex",
                 desc: "A second expiry day every week for hedged positions.",
+                path: "M 4 28 L 24 26 L 44 18 L 64 20 L 84 12 L 106 10",
               },
               {
                 tag: "MONTHLY · NSE",
                 title: "Fin Nifty",
                 desc: "Selective hedged trades on the monthly expiry.",
+                path: "M 4 26 L 24 22 L 44 24 L 64 14 L 84 16 L 106 9",
               },
               {
                 tag: "WHEN IT FORMS",
                 title: "Intraday setups",
                 desc: "On other days, only when a clean setup appears. No forced calls.",
+                path: "M 4 32 L 24 20 L 44 25 L 64 14 L 84 19 L 106 7",
               },
             ].map((item, idx) => (
               <div
                 key={item.title}
                 style={delay(idx)}
-                className="reveal flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-5 transition duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:bg-white hover:shadow-md"
+                className="reveal-scale flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-5 transition duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:bg-white hover:shadow-md"
               >
                 <div>
                   <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700">
@@ -265,6 +269,29 @@ export function ServiceSections() {
                     {item.desc}
                   </p>
                 </div>
+                <svg
+                  viewBox="0 0 110 38"
+                  className="mt-4 h-9 w-full text-emerald-600"
+                  aria-hidden="true"
+                >
+                  <line
+                    x1="0"
+                    y1="34"
+                    x2="110"
+                    y2="34"
+                    stroke="#E2E8F0"
+                    strokeWidth="1"
+                  />
+                  <path
+                    d={item.path}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="svg-draw"
+                  />
+                </svg>
               </div>
             ))}
           </div>
