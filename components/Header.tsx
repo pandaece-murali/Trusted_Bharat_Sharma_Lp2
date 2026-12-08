@@ -39,9 +39,9 @@ export function Header() {
           </a>
           <a
             href="#plans"
-            className="text-sm font-semibold text-slate-600 transition-colors hover:text-slate-950"
+            className="hidden text-sm font-semibold text-slate-600 transition-colors hover:text-slate-950 sm:inline-flex"
           >
-            Premium Master
+            Premium Phd Option Trader
           </a>
           <a
             href="#join"

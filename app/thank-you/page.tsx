@@ -7,14 +7,13 @@ import { PLANS, type PlanId } from "@/lib/plans";
 async function ThankYouContent({
   searchParams,
 }: {
-  searchParams: Promise<{ plan?: string; name?: string }>;
+  searchParams: Promise<{ plan?: string }>;
 }) {
   const params = await searchParams;
   const planKey = (
     params.plan && params.plan in PLANS ? params.plan : "trial"
   ) as PlanId;
   const plan = PLANS[planKey];
-  const subscriberName = params.name?.trim() || "Trader";
 
   return (
     <div className="w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
@@ -23,7 +22,7 @@ async function ThankYouContent({
       </div>
 
       <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-        Welcome to KENVORA CAPITAL, {subscriberName}.
+        Welcome to KENVORA CAPITAL.
       </h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
         Your registration for{" "}
@@ -85,7 +84,7 @@ async function ThankYouContent({
 export default function ThankYouPage({
   searchParams,
 }: {
-  searchParams: Promise<{ plan?: string; name?: string }>;
+  searchParams: Promise<{ plan?: string }>;
 }) {
   return (
     <>

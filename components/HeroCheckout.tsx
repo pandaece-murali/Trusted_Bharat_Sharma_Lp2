@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore, FormEvent } from "react";
+import { useState, useEffect, useSyncExternalStore, FormEvent } from "react";
 
 const emptySubscribe = () => () => {};
 import { useRouter } from "next/navigation";
@@ -36,11 +36,16 @@ export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) 
   const [experience, setExperience] = useState(EXPERIENCE_OPTIONS[0]);
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
     () => false
   );
+
+  useEffect(() => {
+    router.prefetch("/thank-you");
+  }, [router]);
 
   const activePlan = PLANS[selectedPlan];
 
@@ -60,9 +65,26 @@ export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) 
       return;
     }
 
+    setSubmitting(true);
+
+    // Send lead to GoHighLevel in the background with keepalive so navigation is instant
+    void fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        fullName: fullName.trim(),
+        whatsapp: whatsapp.trim(),
+        email: email.trim(),
+        capital,
+        experience,
+        plan: activePlan.id,
+        consent,
+      }),
+    }).catch(() => {});
+
     const params = new URLSearchParams({
       plan: activePlan.id,
-      name: fullName.trim(),
     });
     router.push(`/thank-you?${params.toString()}`);
   }
@@ -415,9 +437,10 @@ export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) 
 
             <button
               type="submit"
-              className="btn-glow w-full cursor-pointer rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+              disabled={submitting}
+              className="btn-glow w-full cursor-pointer rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {activePlan.ctaLabel}
+              {submitting ? "Submitting..." : activePlan.ctaLabel}
             </button>
 
             <p className="text-center text-[11px] font-medium text-slate-500">
