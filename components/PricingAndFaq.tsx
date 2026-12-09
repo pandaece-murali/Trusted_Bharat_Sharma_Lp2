@@ -114,6 +114,9 @@ export function PricingAndFaq({ onChoosePlan }: PricingAndFaqProps) {
                     / 7 days
                   </span>
                 </p>
+                <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+                  + 18% GST
+                </p>
 
                 <ul className="mt-6 space-y-2.5 text-sm text-slate-700">
                   <li className="flex items-center gap-2.5">
@@ -173,6 +176,9 @@ export function PricingAndFaq({ onChoosePlan }: PricingAndFaqProps) {
                     / month
                   </span>
                 </p>
+                <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+                  + 18% GST
+                </p>
 
                 <ul className="mt-6 space-y-2.5 text-sm text-slate-700">
                   {[
@@ -230,6 +236,9 @@ export function PricingAndFaq({ onChoosePlan }: PricingAndFaqProps) {
                   <span className="font-sans text-sm font-medium text-slate-400">
                     / 3 months
                   </span>
+                </p>
+                <p className="mt-0.5 text-[11px] font-medium text-slate-400">
+                  + 18% GST
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-slate-300">
                   Works out to ₹7,000 a month: 3 months of Premium Master for

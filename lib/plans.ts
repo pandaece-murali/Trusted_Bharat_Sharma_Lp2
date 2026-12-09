@@ -10,6 +10,7 @@ export const PLANS: Record<
     ctaLabel: string;
     planName: string;
     priceDisplay: string;
+    paymentUrl: string;
   }
 > = {
   trial: {
@@ -21,6 +22,7 @@ export const PLANS: Record<
     ctaLabel: "Pay ₹99 & Start Trial",
     planName: "Trial Week (7 Days)",
     priceDisplay: "₹99",
+    paymentUrl: "https://walee.courses.store/930479",
   },
   premium: {
     id: "premium",
@@ -31,6 +33,7 @@ export const PLANS: Record<
     ctaLabel: "Pay ₹9,999 & Join Premium",
     planName: "Premium Master (Monthly)",
     priceDisplay: "₹9,999",
+    paymentUrl: "https://walee.courses.store/930583",
   },
   quarterly: {
     id: "quarterly",
@@ -41,5 +44,6 @@ export const PLANS: Record<
     ctaLabel: "Pay ₹21,000 & Join Quarterly",
     planName: "Premium Master · Quarterly",
     priceDisplay: "₹21,000",
+    paymentUrl: "https://walee.courses.store/930584",
   },
 };

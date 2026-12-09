@@ -1,26 +1,11 @@
 "use client";
 
-import { useState, useEffect, useSyncExternalStore, FormEvent } from "react";
-
-const emptySubscribe = () => () => {};
-import { useRouter } from "next/navigation";
+import { useState, useSyncExternalStore, FormEvent } from "react";
 import { PLANS, type PlanId } from "@/lib/plans";
 
+const emptySubscribe = () => () => {};
+
 export type { PlanId };
-
-const CAPITAL_OPTIONS = [
-  "₹80,000 – ₹1 lakh",
-  "₹1 lakh – ₹2 lakh",
-  "₹2 lakh – ₹5 lakh (2 lots, recommended)",
-  "Above ₹5 lakh",
-  "Below ₹80,000",
-];
-
-const EXPERIENCE_OPTIONS = [
-  "I mostly buy options",
-  "I have tried option selling",
-  "I sell / hedge regularly",
-];
 
 interface HeroCheckoutProps {
   selectedPlan: PlanId;
@@ -28,12 +13,9 @@ interface HeroCheckoutProps {
 }
 
 export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) {
-  const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [email, setEmail] = useState("");
-  const [capital, setCapital] = useState(CAPITAL_OPTIONS[0]);
-  const [experience, setExperience] = useState(EXPERIENCE_OPTIONS[0]);
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -43,10 +25,6 @@ export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) 
     () => false
   );
 
-  useEffect(() => {
-    router.prefetch("/thank-you");
-  }, [router]);
-
   const activePlan = PLANS[selectedPlan];
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -54,7 +32,7 @@ export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) 
     setError(null);
 
     if (!fullName.trim() || !whatsapp.trim() || !email.trim()) {
-      setError("Please fill in your full name, WhatsApp number, and email.");
+      setError("Please fill in your full name, phone number, and email.");
       return;
     }
 
@@ -67,7 +45,7 @@ export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) 
 
     setSubmitting(true);
 
-    // Send lead to GoHighLevel in the background with keepalive so navigation is instant
+    // Send lead to GoHighLevel in the background with keepalive so payment redirect is instant
     void fetch("/api/lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -76,17 +54,12 @@ export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) 
         fullName: fullName.trim(),
         whatsapp: whatsapp.trim(),
         email: email.trim(),
-        capital,
-        experience,
         plan: activePlan.id,
         consent,
       }),
     }).catch(() => {});
 
-    const params = new URLSearchParams({
-      plan: activePlan.id,
-    });
-    router.push(`/thank-you?${params.toString()}`);
+    window.location.href = activePlan.paymentUrl;
   }
 
   return (
@@ -289,43 +262,38 @@ export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) 
           {!mounted ? (
             <div className="mt-4 space-y-3.5" aria-hidden="true">
               <div className="h-[62px] rounded-lg bg-slate-100" />
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="h-[62px] rounded-lg bg-slate-100" />
-                <div className="h-[62px] rounded-lg bg-slate-100" />
-              </div>
               <div className="h-[62px] rounded-lg bg-slate-100" />
               <div className="h-[62px] rounded-lg bg-slate-100" />
               <div className="h-[44px] rounded-xl bg-emerald-600/80" />
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="mt-4 space-y-3.5" noValidate>
-            <div>
-              <label
-                htmlFor="full-name"
-                className="block text-xs font-semibold text-slate-700"
-              >
-                Full name
-              </label>
-              <input
-                id="full-name"
-                name="fullName"
-                type="text"
-                required
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                placeholder="Enter your full name"
-                data-lpignore="true"
-                className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-              />
-            </div>
+              <div>
+                <label
+                  htmlFor="full-name"
+                  className="block text-xs font-semibold text-slate-700"
+                >
+                  Full name
+                </label>
+                <input
+                  id="full-name"
+                  name="fullName"
+                  type="text"
+                  required
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Enter your full name"
+                  data-lpignore="true"
+                  className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                />
+              </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="whatsapp"
                   className="block text-xs font-semibold text-slate-700"
                 >
-                  WhatsApp number
+                  Phone / WhatsApp number
                 </label>
                 <input
                   id="whatsapp"
@@ -359,58 +327,6 @@ export function HeroCheckout({ selectedPlan, onSelectPlan }: HeroCheckoutProps) 
                   className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                 />
               </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="capital"
-                className="block text-xs font-semibold text-slate-700"
-              >
-                Trading capital available for F&amp;O
-              </label>
-              <select
-                id="capital"
-                name="capital"
-                value={capital}
-                onChange={(e) => setCapital(e.target.value)}
-                className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-              >
-                {CAPITAL_OPTIONS.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
-              </select>
-              {capital === "Below ₹80,000" && (
-                <p className="mt-1.5 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] leading-snug text-amber-900">
-                  Note: 1 hedged lot of Nifty or Sensex typically needs ₹80,000 –
-                  ₹1 lakh margin. With less capital you may not be able to place
-                  the hedged legs.
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label
-                htmlFor="experience"
-                className="block text-xs font-semibold text-slate-700"
-              >
-                Your options experience
-              </label>
-              <select
-                id="experience"
-                name="experience"
-                value={experience}
-                onChange={(e) => setExperience(e.target.value)}
-                className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-              >
-                {EXPERIENCE_OPTIONS.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
-              </select>
-            </div>
 
             <label className="flex items-start gap-2.5 pt-1 text-xs leading-relaxed text-slate-600">
               <input

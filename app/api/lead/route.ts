@@ -109,8 +109,12 @@ export async function POST(request: Request) {
             ],
             customFields: [
               { key: "plan_takenintersted", field_value: `${plan.planName} (${plan.priceDisplay})` },
-              { key: "trading_capital_available_for_fo", field_value: capital },
-              { key: "your_options_experience", field_value: experience },
+              ...(capital
+                ? [{ key: "trading_capital_available_for_fo", field_value: capital }]
+                : []),
+              ...(experience
+                ? [{ key: "your_options_experience", field_value: experience }]
+                : []),
             ],
           }),
         }
