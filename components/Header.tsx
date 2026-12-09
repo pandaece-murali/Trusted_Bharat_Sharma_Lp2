@@ -25,12 +25,12 @@ export function Header() {
 
         <nav className="flex items-center gap-3 sm:gap-5">
           <a
-            href="https://wa.me/66930192187"
+            href="https://wa.me/668574716196"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden items-center gap-1.5 text-sm font-semibold text-emerald-700 transition-colors hover:text-emerald-800 md:inline-flex"
           >
-            WhatsApp: +66-930192187
+            WhatsApp: +66 85747 16196
           </a>
           <a
             href="#plans"

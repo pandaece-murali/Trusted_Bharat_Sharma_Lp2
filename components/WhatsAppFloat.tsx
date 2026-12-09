@@ -20,10 +20,10 @@ export function WhatsAppFloat() {
         </button>
 
         <a
-          href="https://wa.me/66930192187"
+          href="https://wa.me/668574716196"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp +66-930192187"
+          aria-label="Chat on WhatsApp +66 85747 16196"
           className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-xs font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-slate-800 active:scale-[0.98] sm:text-sm"
         >
           <span className="relative flex h-2.5 w-2.5">
@@ -31,7 +31,7 @@ export function WhatsAppFloat() {
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
           </span>
           <span className="sm:hidden">WhatsApp</span>
-          <span className="hidden sm:inline">+66-930192187</span>
+          <span className="hidden sm:inline">+66 85747 16196</span>
         </a>
       </div>
     </div>
