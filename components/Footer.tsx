@@ -14,7 +14,7 @@ const POLICIES: Record<string, { title: string; body: string }> = {
   },
   "Refund Policy": {
     title: "Refund Policy",
-    body: "For the 7-Day Trial (₹99), if you are not satisfied within 7 days of purchase, request a full ₹99 refund via WhatsApp (+66 85747 16196) or email — no questions asked. Monthly and Quarterly Premium Master plans are non-refundable once the billing period begins, with no auto-debit on any plan.",
+    body: "For the 7-Day Trial (₹99), if you are not satisfied within 7 days of purchase, request a full ₹99 refund via WhatsApp (+91-8574716196) or email — no questions asked. Monthly and Quarterly Premium Master plans are non-refundable once the billing period begins, with no auto-debit on any plan.",
   },
   Disclosures: {
     title: "Disclosures",
@@ -54,12 +54,12 @@ export function Footer() {
           <p>
             WhatsApp Support:{" "}
             <a
-              href="https://wa.me/668574716196"
+              href="https://wa.me/918574716196"
               target="_blank"
               rel="noopener noreferrer"
               className="font-mono font-semibold text-emerald-400 underline underline-offset-2 hover:text-emerald-300"
             >
-              +66 85747 16196
+              +91-8574716196
             </a>
           </p>
         </div>

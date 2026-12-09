@@ -69,12 +69,12 @@ async function ThankYouContent({
           ← Back to Phd Option Trade
         </Link>
         <a
-          href="https://wa.me/668574716196"
+          href="https://wa.me/918574716196"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center rounded-xl border border-emerald-600 bg-emerald-50 px-5 py-2.5 text-sm font-bold text-emerald-800 transition hover:bg-emerald-100"
         >
-          WhatsApp: +66 85747 16196
+          WhatsApp: +91-8574716196
         </a>
       </div>
     </div>
