@@ -22,7 +22,7 @@ async function ThankYouContent({
       </div>
 
       <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-        Welcome to KENVORA CAPITAL.
+        Welcome to Phd Option Trade.
       </h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
         Your registration for{" "}
@@ -66,7 +66,7 @@ async function ThankYouContent({
           href="/"
           className="inline-flex items-center justify-center rounded-xl bg-slate-950 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
         >
-          ← Back to KENVORA CAPITAL
+          ← Back to Phd Option Trade
         </Link>
         <a
           href="https://wa.me/66930192187"

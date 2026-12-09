@@ -12,20 +12,15 @@ export function Header() {
         >
           <Image
             src="/logo.png"
-            alt="Kenvora Capital logo"
+            alt="Phd Option Trade logo"
             width={132}
             height={44}
             priority
             className="h-9 w-auto rounded-md object-cover shadow-xs sm:h-10"
           />
-          <div className="flex flex-col leading-tight">
-            <span className="hidden text-base font-extrabold tracking-wide text-slate-950 sm:inline">
-              KENVORA CAPITAL
-            </span>
-            <span className="text-xs font-bold tracking-wide text-emerald-700 sm:text-[11px]">
-              Phd Option Trader
-            </span>
-          </div>
+          <span className="text-sm font-extrabold tracking-wide text-slate-950 sm:text-base">
+            Phd Option Trade
+          </span>
         </Link>
 
         <nav className="flex items-center gap-3 sm:gap-5">

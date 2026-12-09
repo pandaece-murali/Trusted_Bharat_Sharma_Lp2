@@ -6,7 +6,7 @@ import Image from "next/image";
 const POLICIES: Record<string, { title: string; body: string }> = {
   "Terms & Conditions": {
     title: "Terms & Conditions",
-    body: "By subscribing to KENVORA CAPITAL, you acknowledge that all research alerts and hedged option selling setups are for educational and informational purposes. Execution is solely at your discretion via your registered broker.",
+    body: "By subscribing to Phd Option Trade, you acknowledge that all research alerts and hedged option selling setups are for educational and informational purposes. Execution is solely at your discretion via your registered broker.",
   },
   "Privacy Policy": {
     title: "Privacy Policy",
@@ -31,19 +31,14 @@ export function Footer() {
         <div className="flex items-center gap-3 pb-1">
           <Image
             src="/logo.png"
-            alt="KENVORA CAPITAL logo"
+            alt="Phd Option Trade logo"
             width={120}
             height={40}
             className="h-9 w-auto rounded-md object-cover"
           />
-          <div className="flex flex-col leading-tight">
-            <span className="text-sm font-extrabold tracking-wide text-white">
-              KENVORA CAPITAL
-            </span>
-            <span className="text-[11px] font-bold tracking-wide text-emerald-400">
-              Phd Option Trader
-            </span>
-          </div>
+          <span className="text-sm font-extrabold tracking-wide text-white">
+            Phd Option Trade
+          </span>
         </div>
 
         <div className="space-y-2 text-slate-400">
@@ -83,7 +78,7 @@ export function Footer() {
             ))}
           </div>
           <p className="text-slate-500">
-            © 2026 KENVORA CAPITAL. All rights reserved.
+            © 2026 Phd Option Trade. All rights reserved.
           </p>
         </div>
       </div>

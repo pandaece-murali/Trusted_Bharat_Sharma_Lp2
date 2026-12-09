@@ -15,7 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "KENVORA CAPITAL — Hedged Option Selling on Expiry Day",
+  title: "Phd Option Trade — Hedged Option Selling on Expiry Day",
   description:
     "Ready-to-execute hedged option selling positions for Nifty & Sensex weekly expiries and Fin Nifty monthly expiry. Defined risk on every trade. Start a 7-day trial at ₹99.",
 };
