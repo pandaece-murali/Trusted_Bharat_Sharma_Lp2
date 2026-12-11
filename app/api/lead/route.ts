@@ -65,7 +65,7 @@ export async function POST(request: Request) {
           trading_capital_available_for_fo: capital,
           your_options_experience: experience,
           consent: Boolean(body.consent),
-          source: "KENVORA CAPITAL - Phd Option Trader LP",
+          source: "Phd Option Trader LP",
           submittedAt: new Date().toISOString(),
         }),
       });
@@ -101,9 +101,8 @@ export async function POST(request: Request) {
             name: fullName,
             email,
             phone: whatsapp,
-            source: "KENVORA CAPITAL - Phd Option Trader LP",
+            source: "Phd Option Trader LP",
             tags: [
-              "kenvora-capital",
               "phd-option-trader",
               `plan-${plan.id}`,
             ],

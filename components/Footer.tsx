@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 
 const POLICIES: Record<string, { title: string; body: string }> = {
   "Terms & Conditions": {
     title: "Terms & Conditions",
-    body: "By subscribing to Phd Option Trade, you acknowledge that all research alerts and hedged option selling setups are for educational and informational purposes. Execution is solely at your discretion via your registered broker.",
+    body: "By subscribing to Phd Option Trader, you acknowledge that all research alerts and hedged option selling setups are for educational and informational purposes. Execution is solely at your discretion via your registered broker.",
   },
   "Privacy Policy": {
     title: "Privacy Policy",
@@ -28,16 +27,12 @@ export function Footer() {
   return (
     <footer className="border-t border-slate-800 bg-slate-950 pt-10 pb-24 text-xs leading-relaxed text-slate-400 sm:pb-24">
       <div className="mx-auto max-w-6xl space-y-4 px-4 sm:px-6">
-        <div className="flex items-center gap-3 pb-1">
-          <Image
-            src="/logo.png"
-            alt="Phd Option Trade logo"
-            width={120}
-            height={40}
-            className="h-9 w-auto rounded-md object-cover"
-          />
+        <div className="flex items-center gap-2.5 pb-1">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 font-mono text-xs font-bold text-emerald-400 ring-1 ring-slate-800">
+            POT
+          </span>
           <span className="text-sm font-extrabold tracking-wide text-white">
-            Phd Option Trade
+            Phd Option Trader
           </span>
         </div>
 
@@ -78,7 +73,7 @@ export function Footer() {
             ))}
           </div>
           <p className="text-slate-500">
-            © 2026 Phd Option Trade. All rights reserved.
+            © 2026 Phd Option Trader. All rights reserved.
           </p>
         </div>
       </div>

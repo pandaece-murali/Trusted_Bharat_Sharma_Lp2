@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 export function Header() {
@@ -8,18 +7,13 @@ export function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-3 text-lg font-extrabold tracking-tight text-slate-950"
+          className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-slate-950"
         >
-          <Image
-            src="/logo.png"
-            alt="Phd Option Trade logo"
-            width={132}
-            height={44}
-            priority
-            className="h-9 w-auto rounded-md object-cover shadow-xs sm:h-10"
-          />
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-950 font-mono text-xs font-bold text-emerald-400 shadow-xs">
+            POT
+          </span>
           <span className="text-sm font-extrabold tracking-wide text-slate-950 sm:text-base">
-            Phd Option Trade
+            Phd Option Trader
           </span>
         </Link>
 
